@@ -1,12 +1,13 @@
 def calculate_grade(scores):
-    # ตรวจสอบว่าลิสต์ว่างหรือไม่ เพื่อป้องกัน ZeroDivisionError
+    # 1. ตรวจสอบก่อนว่าลิสต์ว่างหรือไม่ เพื่อป้องกัน ZeroDivisionError
     if not scores:
-        return "N/A", 0.0  # หรือส่งค่ากลับตามที่ระบบต้องการ เช่น None, 0
+        return "N/A", 0  # หรือจะ return None, 0 ตามความเหมาะสม
 
-    # ใช้ sum() แทนการเขียน Loop เพื่อความกระชับและลดโอกาสเกิดข้อผิดพลาด
+    # 2. ใช้ sum() แทนการเขียน loop เพื่อความรวดเร็วและอ่านง่าย
     total = sum(scores)
     average = total / len(scores)
 
+    # 3. การเช็คเงื่อนไขตัดเกรด (คงเดิมเพราะตรรกะถูกต้องแล้ว)
     if average >= 80:
         grade = "A"
     elif average >= 70:
@@ -17,13 +18,14 @@ def calculate_grade(scores):
         grade = "D"
     else:
         grade = "F"
-
+        
     return grade, average
 
-# กรณีใช้งานทั่วไป
-scores1 = [85, 92, 78, 88, 95]
-print(f"Scores 1: {calculate_grade(scores1)}")
+# ทดสอบการใช้งาน
+scores = [85, 92, 78, 88, 95]
+grade, avg = calculate_grade(scores)
+print(f"Grade: {grade}, Average: {avg:.2f}")
 
-# กรณีที่ส่งลิสต์ว่างเข้ามา (จะไม่เกิด Error แล้ว)
-scores2 = []
-print(f"Scores 2 (Empty): {calculate_grade(scores2)}")
+# ทดสอบกรณีลิสต์ว่าง (เพื่อดูว่า bug หายไปหรือยัง)
+empty_scores = []
+print(f"Empty Case: {calculate_grade(empty_scores)}")
